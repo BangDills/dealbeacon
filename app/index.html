@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Beacon — every price checked, not guessed</title>
+<meta name="description" content="A Black Friday deal finder that shows the price, the usual price, the store link and when each price was read.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to deals</a>
+
+<header class="masthead">
+  <div class="wrap masthead__row">
+    <a class="brand" href="#top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2 5 27h22L16 2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M16 12v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="16" cy="9" r="1.6" fill="currentColor"/>
+      </svg>
+      <span>Deal&nbsp;Beacon</span>
+    </a>
+    <p class="masthead__meta" id="checked-line">Reading prices…</p>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1>Every price checked,<br>not guessed.</h1>
+    <p class="hero__lede">
+      Black Friday and Cyber Monday deals with the sale price, the usual price, a link to the product at
+      the store, and the moment the price was read. Each deal says whether it is a real low or a routine sale.
+    </p>
+    <dl class="tally" id="tally" aria-live="polite">
+      <div><dt>Deals</dt><dd id="tally-deals">—</dd></div>
+      <div><dt>Stores</dt><dd id="tally-stores">—</dd></div>
+      <div><dt>Median discount</dt><dd id="tally-median">—</dd></div>
+      <div><dt>Better at another store</dt><dd id="tally-multi">—</dd></div>
+    </dl>
+  </section>
+
+  <section class="controls wrap" aria-label="Find a deal">
+    <div class="control control--search">
+      <label for="q">Search deals</label>
+      <input id="q" type="search" placeholder="airpods, espresso, oled, lego…" autocomplete="off">
+    </div>
+    <div class="control">
+      <label for="category">Category</label>
+      <select id="category"><option value="">All categories</option></select>
+    </div>
+    <div class="control">
+      <label for="store">Store</label>
+      <select id="store"><option value="">All stores</option></select>
+    </div>
+    <div class="control">
+      <label for="discount">Minimum discount</label>
+      <select id="discount">
+        <option value="0">Any discount</option>
+        <option value="20">20% or more</option>
+        <option value="35">35% or more</option>
+        <option value="50">50% or more</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="verdict">Best verdict first</option>
+        <option value="discount">Biggest discount</option>
+        <option value="price">Lowest price</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="results wrap" id="results">
+    <div class="results__head">
+      <h2 id="results-title">All deals</h2>
+      <p id="results-count" class="results__count"></p>
+    </div>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden>
+      Nothing matches those filters. <button type="button" class="linkish" id="reset">Clear filters</button>
+    </p>
+  </section>
+
+  <section class="method wrap">
+    <h2>How a deal is judged</h2>
+    <ul class="method__list" id="method-list"></ul>
+    <p class="method__note">
+      Prices come from the sources listed below, read by an agent that opened each one and recorded the
+      price it showed. Nothing on this page is fetched at run time and no price is estimated; a deal whose
+      source showed no usual price was left out.
+    </p>
+    <ul class="sources" id="sources"></ul>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>Deal Beacon · an independent deal finder. Prices as read on <span id="footer-date">—</span>; they change, so open the store before you buy.</p>
+</footer>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
